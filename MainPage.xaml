@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:toDoListOC4E.Views"
+             x:Class="toDoListOC4E.MainPage"
+             Title="Lista zakupów">
+    
+    <Grid RowDefinitions="Auto,Auto,*">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Padding="10">
+            <Label Grid.Column="0" 
+                   Text="Lista zakupów" 
+                   FontSize="18" 
+                   FontAttributes="Bold"
+                   VerticalOptions="Center"/>
+            <Button Grid.Column="1" 
+                    Text="{Binding ViewModeText}" 
+                    Clicked="OnToggleViewMode"/>
+        </Grid>
+        
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Padding="10" ColumnSpacing="10">
+            <Entry Grid.Column="0" 
+                   x:Name="NewCategoryEntry"
+                   Placeholder="Nazwa nowej kategorii"
+                   Completed="OnAddCategory"/>
+            <Button Grid.Column="1" 
+                    Text="Dodaj kategorię" 
+                    Clicked="OnAddCategory"/>
+            <Button Grid.Column="2" 
+                    Text="Dodaj produkt" 
+                    Clicked="OnShowAddProductDialog"/>
+        </Grid>
+        
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout x:Name="CategoriesContainer" 
+                                 Padding="10" 
+                                 Spacing="10"/>
+        </ScrollView>
+    </Grid>
+</ContentPage>

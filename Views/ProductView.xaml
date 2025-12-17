@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="toDoListOC4E.Views.ProductView"
+             x:Name="ProductViewControl">
+    <Border StrokeThickness="1" 
+            Padding="10"
+            Margin="5">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto,Auto" 
+              ColumnSpacing="5"
+              RowSpacing="5">
+            <CheckBox Grid.Column="0" 
+                      IsChecked="{Binding IsPurchased, Source={x:Reference ProductViewControl}}"
+                      CheckedChanged="OnPurchasedChanged"
+                      VerticalOptions="Center"/>
+            
+            <Grid Grid.Column="1" ColumnDefinitions="*,Auto">
+                <Entry Grid.Column="0"
+                       Text="{Binding Name, Source={x:Reference ProductViewControl}}"
+                       TextChanged="OnNameChanged"
+                       Placeholder="Nazwa produktu"
+                       IsReadOnly="{Binding IsPurchased, Source={x:Reference ProductViewControl}}"/>
+                <Label Grid.Column="1"
+                       Text="(opcjonalny)"
+                       FontSize="10"
+                       IsVisible="{Binding IsOptional, Source={x:Reference ProductViewControl}}"
+                       VerticalOptions="Center"
+                       Margin="5,0,0,0"/>
+            </Grid>
+            
+            <Entry Grid.Column="2" 
+                   Text="{Binding Quantity, Source={x:Reference ProductViewControl}, StringFormat='{0}'}"
+                   TextChanged="OnQuantityChanged"
+                   Keyboard="Numeric"
+                   WidthRequest="50"
+                   HorizontalOptions="Center"
+                   IsReadOnly="{Binding IsPurchased, Source={x:Reference ProductViewControl}}"/>
+            
+            <Picker Grid.Column="3" 
+                    SelectedItem="{Binding Unit, Source={x:Reference ProductViewControl}}"
+                    SelectedIndexChanged="OnUnitChanged"
+                    WidthRequest="70"
+                    IsEnabled="{Binding IsPurchased, Source={x:Reference ProductViewControl}, Converter={StaticResource InvertedBoolConverter}}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>szt.</x:String>
+                        <x:String>kg</x:String>
+                        <x:String>l</x:String>
+                        <x:String>op.</x:String>
+                        <x:String>g</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            
+            <Button Grid.Column="4" 
+                    Text="-" 
+                    WidthRequest="35"
+                    Clicked="OnDecreaseQuantity"
+                    IsEnabled="{Binding IsPurchased, Source={x:Reference ProductViewControl}, Converter={StaticResource InvertedBoolConverter}}"/>
+            
+            <Button Grid.Column="5" 
+                    Text="+" 
+                    WidthRequest="35"
+                    Clicked="OnIncreaseQuantity"
+                    IsEnabled="{Binding IsPurchased, Source={x:Reference ProductViewControl}, Converter={StaticResource InvertedBoolConverter}}"/>
+            
+            <Button Grid.Column="6" 
+                    Text="Usuń" 
+                    WidthRequest="60"
+                    FontSize="11"
+                    Clicked="OnDeleteProduct"/>
+        </Grid>
+    </Border>
+</ContentView>
+
